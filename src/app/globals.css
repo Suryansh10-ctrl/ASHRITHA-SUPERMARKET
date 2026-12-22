@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --leaf: #14583f;
+  --leaf-deep: #0e402e;
+  --leaf-soft: #e9f0ec;
+  --cream: #fffaef;
+  --cream-warm: #f5eedc;
+  --mango: #ffbf38;
+  --mango-deep: #e8a820;
+  --tomato: #b63824;
+  --ink: #192e25;
+  --ink-muted: #3b5046;
+  --border-subtle: rgba(25, 46, 37, 0.14);
+  --border-strong: rgba(25, 46, 37, 0.28);
+  --radius: 0.5rem;
+  --shadow-subtle: 0 1px 2px rgba(25, 46, 37, 0.05), 0 6px 20px rgba(25, 46, 37, 0.04);
+
+  /* Fluid typography scale */
+  --text-display: clamp(2.35rem, 4.8vw, 4.25rem);
+  --text-h1: clamp(2.15rem, 4.2vw, 3.6rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.65rem);
+  --text-h3: clamp(1.25rem, 1.7vw, 1.55rem);
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-body: clamp(1rem, 1.05vw, 1.0625rem);
+}
+
+@theme inline {
+  --color-leaf: var(--leaf);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-cream: var(--cream);
+  --color-cream-warm: var(--cream-warm);
+  --color-mango: var(--mango);
+  --color-tomato: var(--tomato);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-heading: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  --radius-brand: var(--radius);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-size: 100%;
+}
+
+body {
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--cream);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Consistent accessible focus indicators */
+:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-leaf :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: var(--leaf);
+  color: var(--cream);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transform: translateY(-160%);
+  transition: transform 200ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--mango);
+  outline-offset: 2px;
+}
+
+/* Editorial hairlines */
+.editorial-rule {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Subtle fluid type utility classes */
+.type-display {
+  font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  font-size: var(--text-display);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.type-h1 {
+  font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  font-size: var(--text-h1);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+}
+
+.type-h2 {
+  font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  font-size: var(--text-h2);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+.type-h3 {
+  font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.type-lead {
+  font-size: var(--text-lead);
+  line-height: 1.58;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
